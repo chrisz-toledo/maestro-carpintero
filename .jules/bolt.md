@@ -1,0 +1,3 @@
+## 2024-05-18 - Avoid unnecessary allocations for static plans
+**Learning:** Static plan generators (e.g., in `src/engine/plans`) were allocating new objects on every call, causing unnecessary GC pressure and memory usage, particularly since the plans represent immutable states.
+**Action:** Always employ a lazy-initialized singleton pattern and return `Readonly<Plan>` to minimize object allocation and enforce immutability for static data structures in this codebase.
