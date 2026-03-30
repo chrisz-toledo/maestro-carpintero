@@ -1,0 +1,3 @@
+## 2024-05-24 - [Avoid lazy-initialized singletons for mutable objects]
+**Learning:** Attempting to optimize static plan generators (e.g., `src/engine/plans`) by returning a lazy-initialized singleton introduces a highly risky shared-mutable-state pattern. Since these are cold paths, this is considered an anti-pattern and a premature optimization.
+**Action:** Always return fresh objects from plan generators rather than caching and returning shared, mutable objects to prevent unintended side effects from state mutation.
